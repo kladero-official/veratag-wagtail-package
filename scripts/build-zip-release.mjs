@@ -1,0 +1,20 @@
+import { mkdirSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { runtimeZip } from './runtime-zip.mjs';
+import { npm, run } from './commands.mjs';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+if (process.argv.length !== 2) throw Error('The release builder accepts no arguments');
+if (Number(process.versions.node.split('.')[0]) !== 24) throw Error('Use the pinned Node 24 release container');
+run('python', ['-c', 'import sys; assert sys.version_info[:2] == (3, 12), "Use the pinned Python 3.12 release container"']);
+const manifest = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'));
+const lock = JSON.parse(readFileSync(resolve(root, 'package-lock.json'), 'utf8'));
+if (!/^veratag-wagtail-package$/.test(manifest.name) || !/^\d+\.\d+\.\d+$/.test(manifest.version) || lock.name !== manifest.name || lock.version !== manifest.version || lock.packages[''].name !== manifest.name || lock.packages[''].version !== manifest.version) throw Error('Invalid release metadata');
+const version = readFileSync(resolve(root, 'src/python/veratag/_version.py'), 'utf8');
+if (version !== `__version__ = "${manifest.version}"\n`) throw Error('Runtime version differs from package metadata');
+npm(['run', 'build:ui'], {cwd: root});
+mkdirSync(resolve(root, 'dist'), {recursive: true});
+const output = resolve(root, 'dist', `${manifest.name}-${manifest.version}.zip`);
+runtimeZip(root, output);
+console.log(output);

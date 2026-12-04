@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77,<82", "wheel>=0.45,<1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+readme = {file = "PYPI.md", content-type = "text/markdown"}
+name = "kladero-veratag-wagtail-app"
+description = "Synchronize vera[tag] disclosure data and deliver language-aware AI content disclosures on Wagtail sites."
+dynamic = ["version"]
+requires-python = ">=3.12,<3.13"
+license = "GPL-2.0-or-later"
+license-files = ["LICENSE", "TRADEMARKS.md", "THIRD_PARTY_NOTICES.txt"]
+keywords = ["wagtail", "django-app", "veratag", "kladero", "disclosure", "transparency", "content-labeling"]
+authors = [{name = "Kladero GmbH"}]
+dependencies = ["Wagtail==7.4.4", "Django>=5.2,<5.3", "cryptography>=44,<48"]
+classifiers = ["Framework :: Django :: 5.2", "Framework :: Wagtail", "Programming Language :: Python :: 3.12"]
+
+[project.urls]
+Homepage = "https://vera-tag.com"
+Author = "https://kladero.com"
+Issues = "https://github.com/kladero/veratag-wagtail-package/issues"
+Source = "https://github.com/kladero/veratag-wagtail-package"
+
+[tool.setuptools]
+package-dir = {"" = "src/python"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src/python"]
+include = ["veratag*"]
+
+[tool.setuptools.dynamic]
+version = {attr = "veratag._version.__version__"}
+
+[tool.setuptools.package-data]
+veratag = ["templates/**/*", "static/**/*", "py.typed"]

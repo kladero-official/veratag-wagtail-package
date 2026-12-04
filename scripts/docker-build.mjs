@@ -1,0 +1,12 @@
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+const root=fileURLToPath(new URL('../',import.meta.url));
+if(process.argv.length!==3||process.argv[2]!=='release') throw Error('Expected release mode');
+const pins=JSON.parse(readFileSync(resolve(root,'scripts/images.json'),'utf8'));
+for(const key of ['NODE_IMAGE','PYTHON_IMAGE']) if(!/@sha256:[0-9a-f]{64}$/.test(pins[key]??'')) throw Error(`Invalid pin: ${key}`);
+const run=args=>{const r=spawnSync('docker',args,{stdio:'inherit',env:{...process.env,MSYS_NO_PATHCONV:'1',MSYS2_ARG_CONV_EXCL:'*'}});if(r.error||r.status!==0) throw Error(`Docker ${args[0]} failed: ${r.error?.message??r.status}`);};
+run(['build','-f',resolve(root,'scripts/Dockerfile'),'-t','veratag-wagtail-public',...Object.entries(pins).flatMap(([k,v])=>['--build-arg',`${k}=${v}`]),resolve(root,'scripts')]);
+mkdirSync(resolve(root,'dist'),{recursive:true});
+run(['run','--rm','-v',`${root}:/checkout:ro`,'-v',`${resolve(root,'dist')}:/output`,'veratag-wagtail-public','sh','-ec','tar --exclude=./node_modules --exclude=./dist --exclude=./.git -C /checkout -cf - . | tar -C /work -xf -; npm ci; node scripts/build-zip-release.mjs; cp dist/*.zip /output/']);
