@@ -98,16 +98,22 @@ An installed site needs neither Node.js nor Docker.
 
 ### 1. Install the app
 
-Download `veratag-wagtail-package-1.0.0.zip` from the [releases](https://github.com/kladero/veratag-wagtail-package/releases) and install it into the virtual environment of your site:
+Install the package from PyPI into the virtual environment of your site:
+
+```sh
+python -m pip install kladero-veratag-wagtail-app
+```
+
+Alternatively, download `veratag-wagtail-package-1.0.0.zip` from the [releases](https://github.com/kladero-official/veratag-wagtail-package/releases) and install the file:
 
 ```sh
 python -m pip install veratag-wagtail-package-1.0.0.zip
 ```
 
-Alternatively, install a published Git tag:
+Or install a published Git tag:
 
 ```sh
-python -m pip install 'git+https://github.com/kladero/veratag-wagtail-package.git@v1.0.0'
+python -m pip install 'git+https://github.com/kladero-official/veratag-wagtail-package.git@v1.0.0'
 ```
 
 ### 2. Prepare the server (one-time)
@@ -417,13 +423,15 @@ The admin UI checks compatibility with the vera[tag] backend. When the backend r
 
 ## Contributing and reporting issues
 
-Source transparency is an important part of vera[tag]. You can inspect the implementation, reproduce the release build, and use this repository to discuss code-level issues or potential improvements. Please [open an issue](https://github.com/kladero/veratag-wagtail-package/issues) for bug reports. See [`docs/CHANGELOG.md`](docs/CHANGELOG.md) for release notes.
+Source transparency is an important part of vera[tag]. You can inspect the implementation, reproduce the release build, and use this repository to discuss code-level issues or potential improvements. Please [open an issue](https://github.com/kladero-official/veratag-wagtail-package/issues) for bug reports. See [`docs/CHANGELOG.md`](docs/CHANGELOG.md) for release notes.
 
 For a useful report, include your Wagtail, Django and Python versions, the vera[tag] app version, the affected screen or feature, and steps to reproduce the problem. **Redact all credentials and personal data.**
 
 **Security issues:** Please report suspected vulnerabilities privately to Kladero GmbH through the [official company website](https://kladero.com), rather than publicly disclosing exploit details in an issue.
 
 ## Licensing and trademarks
+
+Copyright © 2026 Kladero GmbH.
 
 The app is published under the **GNU General Public License, version 2 or later**. See [`LICENSE`](LICENSE) for the complete license text. Wagtail and Django are separate products with their own licenses.
 

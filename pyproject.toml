@@ -5,21 +5,37 @@ build-backend = "setuptools.build_meta"
 [project]
 readme = {file = "PYPI.md", content-type = "text/markdown"}
 name = "kladero-veratag-wagtail-app"
-description = "Synchronize vera[tag] disclosure data and deliver language-aware AI content disclosures on Wagtail sites."
+description = "Synchronizes AI content disclosures with the vera[tag] platform and serves language-aware disclosures on Wagtail sites."
 dynamic = ["version"]
 requires-python = ">=3.12,<3.13"
 license = "GPL-2.0-or-later"
 license-files = ["LICENSE", "TRADEMARKS.md", "THIRD_PARTY_NOTICES.txt"]
-keywords = ["wagtail", "django-app", "veratag", "kladero", "disclosure", "transparency", "content-labeling"]
-authors = [{name = "Kladero GmbH"}]
-dependencies = ["Wagtail==7.4.4", "Django>=5.2,<5.3", "cryptography>=44,<48"]
-classifiers = ["Framework :: Django :: 5.2", "Framework :: Wagtail", "Programming Language :: Python :: 3.12"]
+keywords = ["veratag", "kladero", "ai", "disclosure", "transparency", "content-labeling", "django", "wagtail"]
+authors = [{ name = "Kladero GmbH" }]
+maintainers = [{ name = "Kladero GmbH" }]
+dependencies = ["Wagtail==7.4.4", "Django>=5.2,<5.3", "cryptography>=50,<52"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Web Environment",
+  "Framework :: Django",
+  "Framework :: Django :: 5.2",
+  "Framework :: Wagtail",
+  "Framework :: Wagtail :: 7",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Internet :: WWW/HTTP :: Dynamic Content :: Content Management System",
+]
 
 [project.urls]
 Homepage = "https://vera-tag.com"
-Author = "https://kladero.com"
-Issues = "https://github.com/kladero/veratag-wagtail-package/issues"
-Source = "https://github.com/kladero/veratag-wagtail-package"
+Company = "https://kladero.com"
+Documentation = "https://github.com/kladero-official/veratag-wagtail-package#getting-started"
+Source = "https://github.com/kladero-official/veratag-wagtail-package"
+Issues = "https://github.com/kladero-official/veratag-wagtail-package/issues"
+Changelog = "https://github.com/kladero-official/veratag-wagtail-package/blob/main/docs/CHANGELOG.md"
 
 [tool.setuptools]
 package-dir = {"" = "src/python"}

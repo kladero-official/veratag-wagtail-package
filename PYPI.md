@@ -18,12 +18,20 @@ The official [vera[tag]](https://vera-tag.com) app for Wagtail by [Kladero GmbH]
 
 ## Installation
 
-Installation includes changes to your Django settings and URL configuration, database migrations and a scheduled command. Follow the [setup guide](https://github.com/kladero/veratag-wagtail-package#getting-started).
+Install the package into the virtual environment of your Wagtail site:
+
+```sh
+python -m pip install kladero-veratag-wagtail-app
+```
+
+Setup also requires changes to your Django settings and URL configuration, database migrations and a scheduled command. Follow the [setup guide](https://github.com/kladero-official/veratag-wagtail-package#getting-started).
 
 ## Links
 
-- [Source code](https://github.com/kladero/veratag-wagtail-package)
-- [Release notes](https://github.com/kladero/veratag-wagtail-package/blob/main/docs/CHANGELOG.md)
-- [Issues](https://github.com/kladero/veratag-wagtail-package/issues)
+- [Source code](https://github.com/kladero-official/veratag-wagtail-package)
+- [Release notes](https://github.com/kladero-official/veratag-wagtail-package/blob/main/docs/CHANGELOG.md)
+- [Issues](https://github.com/kladero-official/veratag-wagtail-package/issues)
 
-Published under the GNU General Public License, version 2 or later. The app requires the separately operated vera[tag] service.
+## License
+
+Copyright © 2026 Kladero GmbH. Published under the GNU General Public License, version 2 or later. The app requires the separately operated vera[tag] service.
