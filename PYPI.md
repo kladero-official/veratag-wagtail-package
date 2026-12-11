@@ -21,7 +21,7 @@ The official [vera[tag]](https://vera-tag.com) app for Wagtail by [Kladero GmbH]
 Install the package into the virtual environment of your Wagtail site:
 
 ```sh
-python -m pip install kladero-veratag-wagtail-app
+python -m pip install veratag-wagtail-app
 ```
 
 Setup also requires changes to your Django settings and URL configuration, database migrations and a scheduled command. Follow the [setup guide](https://github.com/kladero-official/veratag-wagtail-package#getting-started).

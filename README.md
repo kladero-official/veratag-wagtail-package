@@ -101,7 +101,7 @@ An installed site needs neither Node.js nor Docker.
 Install the package from PyPI into the virtual environment of your site:
 
 ```sh
-python -m pip install kladero-veratag-wagtail-app
+python -m pip install veratag-wagtail-app
 ```
 
 Alternatively, download `veratag-wagtail-package-1.0.0.zip` from the [releases](https://github.com/kladero-official/veratag-wagtail-package/releases) and install the file:
